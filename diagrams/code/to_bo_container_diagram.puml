@@ -1,0 +1,51 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+!include  https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+Person(user, "Пользователь")
+
+System_Boundary(abyssContextBoundary, "Cinema Abyss") {
+    Container(users, "Пользователи")
+    Container(movies, "Фильмы")
+    Container(discounts, "Скидки")
+    Container(payments, "Платежи")
+    Container(subscriptions, "Подписки")
+    Container(recommendations, "Обертка над рекомендациями")
+    Container(monolith, "Монолит")
+    Container(streaming, "Стриминг")
+
+    Container(apiGateway, "API Gateway")
+    ContainerQueue(kafka, "Kafka Broker")
+}
+
+System_Ext(paymentExt, "Платежная система")
+System_Ext(recommendationsExt, "Рекомендательная система")
+
+Rel(user, apiGateway, " ")
+Rel(apiGateway, users, " ")
+Rel(apiGateway, movies, " ")
+Rel(apiGateway, discounts, " ")
+Rel(apiGateway, payments, " ")
+Rel(apiGateway, subscriptions, " ")
+Rel(apiGateway, recommendations, " ")
+Rel(apiGateway, monolith, " ")
+Rel(apiGateway, streaming, " ")
+
+Rel(movies, kafka, " ")
+
+Rel(users, kafka, " ")
+
+Rel(subscriptions, kafka, " ")
+
+Rel(payments, kafka, " ")
+Rel(payments, paymentExt, " ")
+Rel(payments, discounts, " ")
+
+Rel(monolith, paymentExt, " ")
+
+Rel(recommendations, recommendationsExt, " ")
+Rel(recommendations, kafka, " ")
+
+Rel(streaming, kafka, " ")
+
+@enduml
