@@ -1,0 +1,20 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+!include  https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+Person(user, "Пользователь")
+
+System_Boundary(abyssContextBoundary, "Cinema Abyss"){
+    Container(monolithContainer, "Монолит")
+    ContainerDb(db, "База данных")
+}
+
+System_Ext(payment, "Платежная система")
+System_Ext(recommendations, "Рекомендательная система")
+
+Rel(user, monolithContainer, " ")
+Rel(monolithContainer, payment, " ")
+Rel(monolithContainer, recommendations, " ")
+Rel(monolithContainer, db, " ")
+
+@enduml
